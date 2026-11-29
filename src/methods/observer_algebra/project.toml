@@ -1,0 +1,21 @@
+name = "openproblems_spatially_variable_genes"
+mode = "regression"
+enforce_raw_data = true
+allow_harmonic = "force_harmonic"
+
+[observer_specs.SpatialCoords]
+unit = "linear"
+scale_policy = "isotropic"
+exposure = "none"
+description = "Physical 2D/3D spot coordinates in isotropic distance units"
+
+[observer_specs.ExpressionCounts]
+unit = "log1p"
+scale_policy = "isotropic"
+exposure = "none"
+description = "Raw spot gene counts (layers['counts']) in Log1p sensor chart (partial gene panels must not be row-sum normalized)"
+
+[openproblems]
+harmonics = "auto"
+max_harmonics = 0
+omega0 = 0.75

@@ -1,0 +1,75 @@
+__merge__: /src/api/comp_method.yaml
+
+name: observer_algebra
+label: Observer Algebra (MultiObserver)
+summary: Closed-form Algebraic H4 spatial characteristic-function variance test for spatially variable genes.
+description: |
+  Enforces the Raw-Data Axiom: drops `layers['normalized']` completely and scores spatially
+  variable genes strictly from `obsm['spatial']` (isotropic scalar RMS units, zero anisotropic
+  whitening) and 100% unmodified raw `layers['counts']` via declarative `Log1p` sensor units
+  (`scale_policy='isotropic', exposure='none'`, zero row-sum division, zero gene cap).
+  Lifts spatial geometry through `multiobserver` H4 Gaussian characteristic-function harmonics,
+  selects harmonic order H via MacKay's exact Gaussian log marginal evidence across all genes,
+  and scores each gene by its exact scale-invariant H4 spatial signal fraction.
+links:
+  repository: https://github.com/robertdbak/multiview
+  documentation: https://github.com/robertdbak/multiview/tree/main/code/packages/multiobserver
+references:
+  bibtex: |
+    @misc{bak2026imperfectviews,
+      title  = {Algebra for Imperfect Views},
+      author = {B{\k{a}}k, Robert},
+      year   = {2026},
+      url    = {https://github.com/robertdbak/multiview}
+    }
+info:
+  preferred_normalization: counts
+arguments:
+  - name: "--layer"
+    type: string
+    choices: [counts]
+    default: counts
+    description: Official raw count expression slot (`layers['normalized']` variants are dropped).
+  - name: "--harmonics"
+    type: string
+    default: auto
+    description: Harmonic order H ('auto' for MacKay marginal-evidence selection or positive integer).
+  - name: "--max_harmonics"
+    type: integer
+    default: 0
+    description: Optional ceiling on harmonic order when --harmonics=auto (0 = unbounded adaptive MacKay marginal-evidence stepping).
+  - name: "--omega0"
+    type: double
+    default: 0.75
+    description: Fundamental wavevector frequency in isotropic physical spatial coordinates.
+  - name: "--profile"
+    type: string
+    choices: [best, strict]
+    default: best
+    description: Sensor-physics profile ('best' uses project.toml; 'strict' uses universal zero-peeking & strictly inductive project.strict.toml).
+  - name: "--device"
+    type: string
+    default: auto
+    description: Execution backend ('auto' dispatches to CUDA when available, pure NumPy on CPU).
+resources:
+  - type: python_script
+    path: script.py
+  - path: project.toml
+  - path: project.strict.toml
+engines:
+  - type: docker
+    image: openproblems/base_python:1
+    setup:
+      - type: apt
+        packages:
+          - git
+      - type: python
+        upgrade: false
+        packages:
+          - "multiobserver @ git+https://github.com/robertdbak/multiview.git@main#subdirectory=code/packages/multiobserver"
+  - type: native
+runners:
+  - type: executable
+  - type: nextflow
+    directives:
+      label: [lowtime, midmem, midcpu]

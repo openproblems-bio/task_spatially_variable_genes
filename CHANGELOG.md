@@ -6,6 +6,9 @@
 
 ## NEW FUNCTIONALITY
 
+
+* Add `methods/observer_algebra` (Observer Algebra / `multiobserver`): Closed-form Algebraic H4 spatial characteristic-function variance test on raw `layers['counts']` and isotropic `obsm['spatial']`.
+
 * Added `control_methods/true_labels` component (PR #5).
 
 * Added `methods/logistic_regression` component (PR #5).
