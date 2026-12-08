@@ -28,7 +28,8 @@ workflow run_wf {
     spark,
     spark_x,
     spatialde,
-    spatialde2
+    spatialde2,
+    spectral_gp_svg
   ]
 
   // construct list of metrics

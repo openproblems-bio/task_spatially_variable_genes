@@ -1,0 +1,64 @@
+__merge__: ../../api/comp_method.yaml
+name: spectral_gp_svg
+label: SpectralGP-SVG
+summary: Multi-scale Bayesian spectral Gaussian Process log-Bayes-factor scorer for spatially variable genes.
+description: |
+  SpectralGP-SVG scores spatially variable genes directly from raw count matrices and 2D spatial
+  coordinates using exact zero-underflow Empirical-Bayes Gaussian Process marginal likelihood ratios
+  (log-Bayes-factors). Each gene is transformed with dual variance-stabilizing transforms
+  (Anscombe NB and log1p) without regressing out spot total-UMI density. Centered orthonormal
+  spatial eigenbases are constructed once per tissue across four isotropic Gaussian kernel
+  length-scales (exact eigendecomposition for small tissues, Nystrom Gram eigendecomposition for
+  large tissues) plus an adaptive spatial kNN graph Laplacian eigenbasis (Landmark-Nystrom lifted
+  for N > 2500). Exact profiled GP log-Bayes-factors are evaluated analytically across a 25-point
+  SNR prior grid in log-space for all genes simultaneously via gene-chunked BLAS projections, then
+  aggregated via Bayesian Model Averaging (log-sum-exp), eliminating double-precision p-value
+  underflow ties while running in seconds with bounded CPU RAM.
+references:
+  doi:
+    - 10.1101/2023.12.02.569717
+  bibtex:
+    - |
+      @book{rasmussen2006gaussian,
+        title={Gaussian Processes for Machine Learning},
+        author={Rasmussen, Carl Edward and Williams, Christopher K. I.},
+        year={2006},
+        publisher={MIT Press}
+      }
+info:
+  preferred_normalization: counts
+links:
+  documentation: https://github.com/zzhiwen168/sc-openbench
+  repository: https://github.com/zzhiwen168/sc-openbench
+arguments:
+  - name: --m_max
+    type: integer
+    default: 64
+    description: Maximum number of spatial eigenfunctions per kernel scale.
+  - name: --gene_chunk
+    type: integer
+    default: 4096
+    description: Number of genes processed per chunk to bound peak memory usage.
+  - name: --seed
+    type: integer
+    default: 0
+    description: Random seed for deterministic Nystrom landmark selection and ARPACK initialization.
+resources:
+  - type: python_script
+    path: script.py
+engines:
+  - type: docker
+    image: openproblems/base_python:1.0.0
+    setup:
+      - type: python
+        packages:
+          - numpy
+          - scipy
+          - pandas
+          - scikit-learn
+          - anndata
+runners:
+  - type: executable
+  - type: nextflow
+    directives:
+      label: [lowtime, lowmem, lowcpu]
