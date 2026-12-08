@@ -84,6 +84,7 @@ dependencies:
   - name: methods/spark_x
   - name: methods/spatialde
   - name: methods/spatialde2
+  - name: methods/spectral_gp_svg
   - name: metrics/correlation
     
 runners:

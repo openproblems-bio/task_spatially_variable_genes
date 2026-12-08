@@ -1,3 +1,9 @@
+# task_spatially_variable_genes dev
+
+## NEW FUNCTIONALITY
+
+* Added `methods/spectral_gp_svg` (`SpectralGP-SVG`) multi-scale Bayesian spectral Gaussian Process log-Bayes-factor method and registered it in `workflows/run_benchmark`.
+
 # task_template x.y.z
 
 ## BREAKING CHANGES
